@@ -1,0 +1,235 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>extract_omics_exposure_df.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>extract_omics_exposure_df</code></h1>
+<h2>Overview</h2>
+<p>This function extracts and merges exposure variables from ‘colData’ with selected features from omics datasets in a ‘MultiAssayExperiment’ object. Optionally applies log2 transformation to omics data and restricts features based on a variable map.</p>
+<p>Scientific question and workbench role: Data construction and data manipulation stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>What does This function extracts and merges exposure variables from ‘colData’ with selected features from omics datasets in a ‘MultiAssayExperiment’ object. Optionally applies log2 transformation to omics data and restricts features based on a variable map. show for the documented synthetic input?</p>
+<h2>Methodology</h2>
+<p>exposomicset: A ‘MultiAssayExperiment’ object containing omics and exposure data. variable_map: A data frame with columns ‘&quot;variable&quot;’ and ‘&quot;exp_name&quot;’, indicating which variables belong to each omics or exposure domain. log2_trans: Logical; whether to log2-transform omics data. Default is ‘TRUE’.</p>
+<p>Installed signature: function (exposomicset, variable_map = NULL, log2_trans = TRUE) NULL</p>
+<p>Expected output: A data frame where rows correspond to samples, and columns contain exposure variables and log2-transformed omics features. Columns from different omics types are disambiguated using prefixes.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: Derived analysis-ready copy of the synthetic cohort</p>
+<p>Parameters: See installed signature and documented arguments below.</p>
+<pre><code>
+tidyexposomics::extract_omics_exposure_df(pkg_mae, log2_trans=FALSE)
+</code></pre>
+<p>Packages: tidyexposomics 1.0.0</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>353 participants x 67 merged variables</p>
+<p>Saved output: <a href="../../results/run3_complete/extract_omics_exposure_df.csv">extract_omics_exposure_df.csv</a>, <a href="../../documentation/reproducibility.html#data-and-model-objects">extract_omics_exposure_df.rds</a></p>
+<h3>Result table preview: extract_omics_exposure_df.csv</h3>
+<p> age      bmi education_score physical_activity diet_quality deprivation_index</p>
+<p>  39 34.26025      -2.5664275          3.651294     54.12948         1.0195649</p>
+<p>  46 31.82289      -1.0786813          3.513867     63.33073         0.5840372</p>
+<p>  40 30.65555       0.7428123          6.585913     71.97137        -0.1953387</p>
+<p>  57 24.62167      -0.7766898          7.107797     61.23352         0.9823505</p>
+<p>  46 24.73201      -0.4571687          5.311946     60.43065        -1.1209974</p>
+<p>  50 31.19637       0.3782165          7.478500     74.18062        -0.6551439</p>
+<p>  43 28.81884      -0.8455643          4.335860     61.79161         1.1877812</p>
+<p>  33 20.58396      -1.9013695          6.020688     62.31264         2.0737686</p>
+<p> health_inflammation_score health_metabolic_risk health_liver_enzyme</p>
+<p>                -0.9113630           -0.02466511           0.3196839</p>
+<p>                 0.4833785           -0.35317748           0.1341756</p>
+<p>                 1.2558282            2.25523329           0.5663656</p>
+<p>                 1.4383550            2.23425723           0.3668924</p>
+<p>                -0.5136015           -1.70300024           0.7878361</p>
+<p>                 1.0870808            1.24791610          -0.6617205</p>
+<p>                 0.6653580            0.70916211          -0.5137890</p>
+<p>                -1.4848140           -2.11726317          -0.3331542</p>
+<p> exposure_air_01 exposure_air_02 exposure_air_03 exposure_air_04</p>
+<p>      -0.8124642     -0.34803886     -0.42422170     -1.27486873</p>
+<p>       0.1730475     -0.39681222      0.06574188      1.04817715</p>
+<p>      -0.9132706     -0.09618119     -0.00539210     -0.30217468</p>
+<p>       0.2546304      0.40986343      0.14103798      0.20276683</p>
+<p>       0.1591058      0.02803890     -0.37360947      0.02402136</p>
+<p>      -0.9418880     -1.59914124     -0.36872978     -1.13132662</p>
+<p>      -0.1729302     -0.98860700     -0.89918971     -0.55005531</p>
+<p>      -0.2393808     -0.53687228     -0.05950062      0.13593124</p>
+<p> exposure_air_05 exposure_air_06 exposure_air_07 exposure_air_08</p>
+<p>      -0.6093301      -2.1414728     -0.98308742      -1.4426815</p>
+<p>       0.5772528       1.8023792      0.91091738       0.7978401</p>
+<p>       0.0663153      -1.3720206     -1.19073958       0.4150059</p>
+<p>       0.8185690      -0.3897192      0.53765327       1.0085446</p>
+<p>       1.3938449       0.3509621     -0.63269667       1.6178207</p>
+<p>      -1.0948761      -0.9061926     -1.20855264      -1.2159972</p>
+<p>      -0.8508427      -0.9496958     -0.60467357      -0.3503088</p>
+<p>       0.5876947       1.3618499     -0.07043293       0.8345455</p>
+<p> exposure_metal_01 exposure_metal_02 exposure_metal_03 exposure_metal_04</p>
+<p>       -0.70006890        -0.5445142        -0.7904737        -0.1483587</p>
+<p>        0.66779770         0.0701343         0.5918560         0.3820253</p>
+<p>       -0.78306263        -1.1263469        -0.8102178        -1.0662984</p>
+<p>        0.05884111         0.7738257        -0.5064386         0.2980418</p>
+<p>       -0.52787011        -0.3938907         0.3931790        -0.1255970</p>
+<p>        0.27766980         0.5550748        -0.8587609        -0.6267198</p>
+<p>        0.01245882         1.0946568        -0.6432159        -0.4617529</p>
+<p>        0.11640495         0.7004949        -0.6833859         0.8607589</p>
+<p> exposure_metal_05 exposure_metal_06 exposure_metal_07 exposure_metal_08</p>
+<p>        -0.5511968        -0.5794136        -0.7872404       -0.66675945</p>
+<p>         0.2868109         0.8302505         1.2429574        0.66436438</p>
+<p>        -0.5251331        -0.4531499        -0.8527986       -1.06641872</p>
+<p>        -0.9932434         0.2951910        -1.1311271        0.12048010</p>
+<p>        -0.6394238        -0.4762707        -0.4030282        0.38356825</p>
+<p>        -0.3267060        -1.5166086        -0.7838327        0.02039208</p>
+<p>        -0.8493302        -0.5163617        -0.4141275       -0.29661953</p>
+<p>         0.8611536        -0.1125569         1.3024165       -0.32334170</p>
+<p> exposure_pesticide_01 exposure_pesticide_02 exposure_pesticide_03</p>
+<p>             2.6601987            1.98266540             3.9032331</p>
+<p>            -0.0472695            0.86343958             1.0585286</p>
+<p>             0.3313283            0.53672359            -0.1867759</p>
+<p>            -0.1467095            0.81202702             0.7518505</p>
+<p>            -0.3727251           -0.35266043            -0.2479838</p>
+<p>            -1.4807906           -0.76110423            -0.5404621</p>
+<p>            -1.0595913           -1.29330031            -0.8120601</p>
+<p>            -0.8462266           -0.05662612             0.3677969</p>
+<p> exposure_pesticide_04 exposure_pesticide_05 exposure_pesticide_06</p>
+<p>            2.68765019             2.4148942          1.4467771509</p>
+<p>            1.12336963            -0.7454400          0.0030280429</p>
+<p>            0.41778402             0.1180545         -0.0306827962</p>
+<p>           -0.09470225             0.4327637          0.0004164102</p>
+<p>            1.01357399             0.2887323          0.2546299913</p>
+<p>           -0.75069122            -1.2942207         -1.2363065298</p>
+<p>           -1.42168265            -0.9490533         -0.9686513099</p>
+<p>            0.07924101             0.4492907          0.4048469310</p>
+<p> exposure_pesticide_07 exposure_pesticide_08 exposure_consumer_chemical_01</p>
+<p>             1.1647483             1.8868547                   -0.49542658</p>
+<p>             1.4126236            -0.2468539                    0.04827633</p>
+<p>            -0.3548906             1.2212379                    0.73108339</p>
+<p>             0.2951987             0.9503737                   -0.17578163</p>
+<p>            -0.2613925             0.1027460                   -1.36330184</p>
+<p>            -0.3915937            -1.9135577                    0.37437821</p>
+<p>            -0.9836546            -0.8915275                   -0.44593508</p>
+<p>             0.2987719            -1.2122837                    0.31112925</p>
+<p> exposure_consumer_chemical_02 exposure_consumer_chemical_03</p>
+<p>                    -1.0217762                    -0.5926355</p>
+<p>                    -0.5612143                    -0.4733165</p>
+<p>                    -1.1136670                    -0.3641345</p>
+<p>                     0.1147875                    -0.1555190</p>
+<p>                    -0.3372764                    -0.8718631</p>
+<p>                     0.7156383                     2.0956654</p>
+<p>                    -2.1104537                    -0.6982542</p>
+<p>                     1.7216864                     0.8794959</p>
+<p> exposure_consumer_chemical_04 exposure_consumer_chemical_05</p>
+<p>                 -0.7289194571                    -0.8099250</p>
+<p>                 -0.8965752055                     1.1071744</p>
+<p>                 -0.0008005838                    -0.5392268</p>
+<p>                 -0.0868379565                     0.2878003</p>
+<p>                 -0.4029527009                    -1.0404873</p>
+<p>                  0.3360805867                     0.9764954</p>
+<p>                  0.2724452975                     0.4896497</p>
+<p>                  0.3470992563                     1.0470803</p>
+<p> exposure_consumer_chemical_06 exposure_consumer_chemical_07</p>
+<p>                    -1.0706566                   -0.82157690</p>
+<p>                    -1.1660330                   -0.61707037</p>
+<p>                     0.3860097                   -0.22755304</p>
+<p>                    -0.1505694                    0.83867186</p>
+<p>                    -0.8712207                   -0.88435798</p>
+<p>                     2.0793421                    1.86429286</p>
+<p>                    -0.6687078                   -0.04185501</p>
+<p>                     1.0120765                    1.35975685</p>
+<p> exposure_consumer_chemical_08 null_exposure_01 null_exposure_02</p>
+<p>                   -1.54209054        1.5273548        0.1221041</p>
+<p>                   -0.82012699       -0.7258445        2.7899154</p>
+<p>                    1.19511725       -0.2368766        1.2467405</p>
+<p>                   -0.60824719        0.8905295       -1.8778742</p>
+<p>                   -1.38115889       -1.3371251        0.1058233</p>
+<p>                    0.79095105       -2.0604987       -0.3307505</p>
+<p>                   -0.01367994        1.0475579        1.6256404</p>
+<p>                    1.52954900        0.8591641       -0.2085796</p>
+<p> null_exposure_03 null_exposure_04 null_exposure_05 null_exposure_06</p>
+<p>       0.04847412      -0.76440426       -0.4882543        0.4373070</p>
+<p>      -0.05138470       0.66270168       -0.2786435        1.6752572</p>
+<p>      -0.14723829      -1.57806327        1.7163800       -1.0100048</p>
+<p>       0.64203814      -0.11181697        0.4385633        1.7995399</p>
+<p>       0.45381815      -0.08292055        0.5713262        1.5067979</p>
+<p>       0.74173972       0.20541621        1.9224313        1.6753394</p>
+<p>       0.65748303       0.65856667        0.2465001        0.7120157</p>
+<p>       0.84778687       1.05748874       -0.9138891        1.0135236</p>
+<p> null_exposure_07 null_exposure_08 immune_immune_tnf_alpha immune_immune_il1b</p>
+<p>       -0.2721869       -0.8837914               1.1992668        -1.67371449</p>
+<p>       -0.4704101       -1.3850408               0.1781105         0.41900467</p>
+<p>        0.1103408       -1.1386992              -0.2680481        -0.14644896</p>
+<p>       -0.8823337        1.3497472               1.5942623         0.16055789</p>
+<p>       -1.9505227        1.4273697              -1.2612569         0.05136259</p>
+<p>       -2.7212578        1.4747129               1.1356732        -0.57226568</p>
+<p>        0.8502133       -1.7603707               0.5704436        -0.97437487</p>
+<p>       -0.2023206        0.1474789              -0.6345902        -0.72278943</p>
+<p> immune_immune_il10 immune_immune_ifng immune_immune_crp immune_immune_il6</p>
+<p>          0.4108974        -0.17166012        0.34390202        0.04112624</p>
+<p>         -0.2032484        -0.72095163       -0.51861248        0.06493187</p>
+<p>          3.2011201        -0.69390299       -0.48078182        1.23831652</p>
+<p>         -0.2528519         0.37357080        0.47769202        1.79813448</p>
+<p>         -1.2064561         0.07898332       -1.16452963        0.14119103</p>
+<p>         -0.3135728         1.41923525       -0.06789998        0.71827249</p>
+<p>          0.1616726         1.48351996        0.35983352        0.26293333</p>
+<p>         -0.9480383         1.02983253       -0.89575781       -1.26812185</p>
+<p> metabolomics_metabolite_010 metabolomics_metabolite_008</p>
+<p>                   0.2875950                 -1.27962486</p>
+<p>                   2.8205112                  0.31837318</p>
+<p>                   0.6588446                  0.90168910</p>
+<p>                  -0.4757082                 -0.30442932</p>
+<p>                   1.7457108                 -0.70957205</p>
+<p>                   0.9942056                 -0.10782642</p>
+<p>                   0.3691500                 -0.47773350</p>
+<p>                  -0.8935276                  0.04199548</p>
+<p> metabolomics_metabolite_002 metabolomics_metabolite_009</p>
+<p>                  -0.0674428                  -1.2545579</p>
+<p>                   1.1568436                   2.1053555</p>
+<p>                  -0.4274105                   0.9219243</p>
+<p>                   2.0440158                   1.4718378</p>
+<p>                  -0.7596282                  -1.1617492</p>
+<p>                   1.0844290                   0.2011978</p>
+<p>                  -0.4114957                  -0.1795809</p>
+<p>                  -0.5249468                  -0.1043882</p>
+<p> metabolomics_metabolite_006 metabolomics_metabolite_011</p>
+<p>                  1.52494034                   1.4238368</p>
+<p>                 -0.52002794                   0.9850609</p>
+<p>                  1.40864100                   1.1016623</p>
+<p>                  1.74376514                   0.4843004</p>
+<p>                 -0.65828532                   0.1489949</p>
+<p>                  2.20570839                   1.0723089</p>
+<p>                  0.04407788                   0.6380425</p>
+<p>                 -0.76451727                  -0.7003464</p>
+<p> transcriptomics_transcript_001 transcriptomics_transcript_003</p>
+<p>                     -0.8888546                    -0.31133735</p>
+<p>                     -8.2328558                    -0.03647191</p>
+<p>                      0.2434337                    -0.68446172</p>
+<p>                      1.3592549                     1.77638656</p>
+<p>                      0.2399915                    -0.02478873</p>
+<p>                     -0.6351099                     0.38958251</p>
+<p>                     -0.4745308                     1.38593723</p>
+<p>                     -0.3460234                    -1.77540246</p>
+<p> transcriptomics_transcript_004 transcriptomics_transcript_002</p>
+<p>                      0.1415507                     -1.1908769</p>
+<p>                      0.4065643                      1.9650485</p>
+<p>                      5.5633202                      0.6116071</p>
+<p>                     -0.6724351                      0.2205622</p>
+<p>                     -0.5823895                     -0.8262660</p>
+<p>                     -0.3512190                      1.9812353</p>
+<p>                      0.2254760                     -0.1148396</p>
+<p>                     -0.5931336                     -0.2704266</p>
+<p> transcriptomics_transcript_005 transcriptomics_transcript_010</p>
+<p>                     -1.0223329                      0.6157761</p>
+<p>                      0.6052662                     -0.4857531</p>
+<p>                      0.3586065                     -0.1085611</p>
+<p>                     -0.4062115                      0.3161409</p>
+<p>                      0.7671114                      0.4236727</p>
+<p>                      1.7860725                     -0.7200610</p>
+<p>                      0.3054697                      0.3101095</p>
+<p>                     -0.9531368                     -0.3669248</p>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: MultiAssayExperiment created with tidyexposomics structure (exposures in colData; omics as experiments)</p>
+<p>Mutation/output behavior from installed help and code review: No MAE data modification documented; returns a result, plot, app or extracted view</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

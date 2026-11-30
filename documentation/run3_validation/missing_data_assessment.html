@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Missing Data Assessment</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#182735}a{color:#075f91}pre,.scroll{overflow:auto;background:#f3f6f8;padding:.8rem}table{border-collapse:collapse}td,th{border:1px solid #d8e1e8;padding:.4rem;text-align:left}</style></head><body><nav><a href="../../index.html">Scientific Cookbook</a> · <a href="missing_data_assessment.md">Markdown source</a></nav><main><h1 id="missing-data-and-sample-overlap-assessment">Missing-data and sample-overlap assessment</h1><h2 id="assay-missingness">Assay missingness</h2><p>Each experiment contains 1,000 assay columns mapped to 1,000 participant IDs. Missingness summaries below describe the analysis-facing source MAE; no values were imputed or removed for these summaries.</p><pre><code>              experiment n_features n_assay_columns n_missing_cells
+ environmental_exposures         40            1000             400
+         immune_features         30            1000             600
+    metabolomic_features        100            1000            5000
+ transcriptomic_features        200            1000            6000
+ pct_missing_cells n_features_with_missing n_participants_with_missing
+                 1                      40                         327
+                 2                      30                         439
+                 5                     100                         994
+                 3                     200                         999
+ participant_missing_median_pct participant_missing_iqr_pct
+                              0                    2.500000
+                              0                    3.333333
+                              5                    3.000000
+                              3                    2.000000
+ participant_missing_max_pct feature_missing_median_pct feature_missing_iqr_pct
+                    10.00000                       0.90                   0.525
+                    16.66667                       2.05                   0.600
+                    12.00000                       5.00                   1.000
+                     6.50000                       3.00                   0.800
+ feature_missing_max_pct
+                     1.7
+                     3.2
+                     6.7
+                     4.5</code></pre><p>Feature-level details are in <code>../results/assay_feature_missingness.csv</code>; participant-level percentages are in <code>../results/participant_missingness_by_assay.csv</code>. Sample metadata missingness is in <code>../results/sample_metadata_missingness.csv</code>.</p><h2 id="participant-overlap">Participant overlap</h2><p>Pairwise intersections use primary IDs from the MAE sampleMap, not assay counts. All four assays contain the same 1,000 IDs; the all-experiment intersection is 1,000. See <code>../results/sample_overlap.csv</code> for intersections and shared IDs.</p><h2 id="why-the-run1-package-analysis-view-retained-502">Why the run1 package-analysis view retained 502</h2><p>Of 1,000, 958 were complete on four selected exposures, age/sex/BMI/smoking, and two phenotypes. Requiring complete data on the 18 selected molecular features reduced that set to 502 . The 18-feature step is the major reduction. No imputation was applied to these model runs.</p><p>The exact stages are in <code>../results/analysis_sample_selection.csv</code>; retained/excluded demographic summaries are in <code>../results/included_excluded_composition.csv</code>. These composition comparisons are descriptive, not tests of selection bias.</p><h2 id="analysis-specific-sample-requirements">Analysis-specific sample requirements</h2><ul><li>Cohort structure and assay missingness: all 1,000 mapped participants.</li><li>Run1-style covariate-adjusted tidyexposomics examples: 502 complete cases under the listed exposures, covariates, outcomes, and 18-feature panel.</li><li>Run2 DIABLO: 526 complete cases for its fixed 18-feature panel plus asthma label.</li></ul><h2 id="interpretation">Interpretation</h2><p>Complete-case selection is analysis-specific and can change the target population. Report the analytic N and missingness mechanism for each real-cohort model; consider multiple imputation or models that use available observations only when their assumptions and data types support them. Do not choose one missing-data strategy for every assay.</p></main></body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>run_factor_overlap.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>run_factor_overlap</code></h1>
+<h2>Overview</h2>
+<p>Identifies top features shared across factors based on integration method. For MOFA/MCIA, takes intersection across factors. For DIABLO/RGCCA, takes features recurring in more than 2 block-specific components.</p>
+<p>Scientific question and workbench role: Multi-omics integration stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>What does Identifies top features shared across factors based on integration method. For MOFA/MCIA, takes intersection across factors. For DIABLO/RGCCA, takes features recurring in more than 2 block-specific components. show for the documented synthetic input?</p>
+<h2>Methodology</h2>
+<p>exposomicset: A ‘MultiAssayExperiment’ with integration results and top factor features. robust: Logical; if ‘TRUE’, uses sensitivity score. Otherwise, uses DEG thresholds. stability_score: Optional numeric threshold (overrides default from metadata). score_col: Column name for sensitivity score. Default is ‘&quot;stability_score&quot;’. pval_thresh: DEG p-value threshold (if ‘robust = FALSE’). Default is ‘0.05’. logfc_thresh: DEG logFC threshold (if ‘robust = FALSE’). Default is ‘log2(1.5)’. pval_col: Column name for p-value. Default is ‘&quot;padj&quot;’. logfc_col: Column name for logFC. Default is ‘&quot;logFC&quot;’. action: ‘&quot;add&quot;’ to return modified object, ‘&quot;get&quot;’ to return data.frame.</p>
+<p>Installed signature: function (exposomicset, robust = TRUE, stability_score = NULL,     score_col = &quot;stability_score&quot;, pval_thresh = 0.05, logfc_thresh = log2(1.5),     pval_col = &quot;padj&quot;, logfc_col = &quot;logFC&quot;, action = &quot;add&quot;) NULL</p>
+<p>Expected output: Modified ‘MultiAssayExperiment’ or ‘data.frame’ of shared top features.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: RGCCA loading-selected features plus limma differential result metadata</p>
+<p>Parameters: robust=FALSE; pval_col=&#39;adj.P.Val&#39;; action=&#39;get&#39;</p>
+<pre><code>
+tidyexposomics::run_factor_overlap(overlap_input, robust=FALSE, pval_col=&#39;adj.P.Val&#39;, action=&#39;get&#39;)
+</code></pre>
+<p>Packages: tidyexposomics 1.0.0</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>0 overlap records</p>
+<p>Saved output: <a href="../../results/run3_complete/run_factor_overlap.csv">run_factor_overlap.csv</a>, <a href="../../documentation/reproducibility.html#data-and-model-objects">run_factor_overlap.rds</a></p>
+<h3>Result table preview: run_factor_overlap.csv</h3>
+<p>[1] feature          exp_name         component        loading         </p>
+<p>[5] factor           rank             exp_name_feature is_deg          </p>
+<p>[9] feature.x       </p>
+<p>&lt;0 rows&gt; (or 0-length row.names)</p>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: MultiAssayExperiment created with tidyexposomics structure (exposures in colData; omics as experiments)</p>
+<p>Mutation/output behavior from installed help and code review: Action dependent: add stores results/metadata in returned MAE; get returns results</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

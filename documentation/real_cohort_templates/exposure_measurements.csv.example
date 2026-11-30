@@ -1,0 +1,3 @@
+participant_id,specimen_id,exposure_code,value,unit,collection_date,batch,qualifier
+SYNTH001,SYNTH001_URINE_01,EXP_A,1.25,ug_L,2025-01-10,B01,quantified
+SYNTH002,SYNTH002_URINE_01,EXP_A,,ug_L,2025-01-11,B01,below_LOD

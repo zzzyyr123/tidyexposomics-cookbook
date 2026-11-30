@@ -1,0 +1,7 @@
+"feature","exp_name","component","loading","factor","rank"
+"immune_crp","immune","V1",0.553660485832016,"immune V1",1
+"immune_il6","immune","V2",-0.786467191577323,"immune V2",1
+"metabolite_008","metabolomics","V2",-0.6854710964532,"metabolomics V2",1
+"metabolite_002","metabolomics","V1",-0.723114620897879,"metabolomics V1",1
+"transcript_001","transcriptomics","V2",0.753093200055988,"transcriptomics V2",1
+"transcript_003","transcriptomics","V1",0.643133145529031,"transcriptomics V1",1

@@ -1,0 +1,2 @@
+"training_status","iterations_with_elbo","initial_elbo","final_elbo","final_elbo_change","configured_maxiter","convergence_mode","seed"
+"trained",40,-41756.3730672076,-12329.5606740326,0.199980332281484,1000,NA,42

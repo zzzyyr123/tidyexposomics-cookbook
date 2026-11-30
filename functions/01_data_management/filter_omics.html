@@ -1,0 +1,36 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>filter_omics.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>filter_omics</code></h1>
+<h2>Overview</h2>
+<p>This function applies variance- or expression-based filtering across one or more assays within a ‘MultiAssayExperiment’ object. It is useful for removing low-quality or uninformative features before downstream analysis.</p>
+<p>Scientific question and workbench role: Data construction and data manipulation stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>What does This function applies variance- or expression-based filtering across one or more assays within a ‘MultiAssayExperiment’ object. It is useful for removing low-quality or uninformative features before downstream analysis. show for the documented synthetic input?</p>
+<h2>Methodology</h2>
+<p>exposomicset: A ‘MultiAssayExperiment’ object containing omics assays. method: Filtering method: either ‘&quot;variance&quot;’ or ‘&quot;expression&quot;’. assays: Character vector of assay names to filter. If ‘NULL’, all assays are filtered. assay_name: Name or index of the assay within each ‘SummarizedExperiment’ to use. min_var: Minimum variance threshold (used if ‘method = &quot;variance&quot;’). min_value: Minimum expression value (used if ‘method = &quot;expression&quot;’). min_prop: Minimum proportion of samples exceeding ‘min_value’ (used if ‘method = &quot;expression&quot;’). verbose: Whether to print messages for each assay being filtered.</p>
+<p>Installed signature: function (exposomicset, method = c(&quot;variance&quot;, &quot;expression&quot;),     assays = NULL, assay_name = 1, min_var = 1e-05, min_value = 5,     min_prop = 0.7, verbose = TRUE) NULL</p>
+<p>Expected output: A filtered ‘MultiAssayExperiment’ object with updated assays and step record.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: Derived analysis-ready copy of the synthetic cohort</p>
+<p>Parameters: Variance filter; min_var=1e-5; returned copy</p>
+<pre><code>
+tidyexposomics::filter_omics(copy, method=&#39;variance&#39;, assays=names(experiments(copy)), min_var=1e-5)
+</code></pre>
+<p>Packages: tidyexposomics; SummarizedExperiment</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>6,6,6</p>
+<p>Saved output: <a href="../../documentation/reproducibility.html#data-and-model-objects">filter_omics.rds</a></p>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: MultiAssayExperiment created with tidyexposomics structure (exposures in colData; omics as experiments)</p>
+<p>Mutation/output behavior from installed help and code review: Returns data-modified MAE; use a copy</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

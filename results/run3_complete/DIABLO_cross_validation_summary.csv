@@ -1,0 +1,2 @@
+"n_participants","n_predictions","repeats","folds","majority_class","minority_class_prevalence","overall_error","balanced_error","majority_baseline_error","majority_baseline_balanced_error"
+526,1052,2,5,"FALSE",0.114068441064639,0.114068441064639,0.5,0.114068441064639,0.5

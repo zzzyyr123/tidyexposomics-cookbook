@@ -1,0 +1,36 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>run_cluster_samples.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>run_cluster_samples</code></h1>
+<h2>Overview</h2>
+<p>Performs hierarchical clustering of samples using exposure data from ‘colData(exposomicset)’.</p>
+<p>Scientific question and workbench role: Data construction and data manipulation stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>What does Performs hierarchical clustering of samples using exposure data from ‘colData(exposomicset)’. show for the documented synthetic input?</p>
+<h2>Methodology</h2>
+<p>exposomicset: A ‘MultiAssayExperiment’ object containing omics and exposure data. exposure_cols: A character vector of column names in ‘colData(exposomicset)’ to use for clustering. dist_method: A character string specifying the distance metric (‘&quot;euclidean&quot;’, ‘&quot;gower&quot;’, etc.). If ‘NULL’, it is automatically determined. user_k: An integer specifying the number of clusters. If ‘NULL’, an optimal ‘k’ is determined. cluster_method: A character string specifying the hierarchical clustering method. Default is ‘&quot;ward.D&quot;’. clustering_approach: A character string specifying the method for determining ‘k’ (‘&quot;diana&quot;’, ‘&quot;gap&quot;’, ‘&quot;elbow&quot;’, ‘&quot;dynamic&quot;’, or ‘&quot;density&quot;’). Default is ‘&quot;diana&quot;’. action: A character string specifying ‘&quot;add&quot;’ (store results in metadata) or ‘&quot;get&quot;’ (return clustering results). Default is ‘&quot;add&quot;’.</p>
+<p>Installed signature: function (exposomicset, exposure_cols = NULL, dist_method = NULL,     user_k = NULL, cluster_method = &quot;ward.D&quot;, clustering_approach = &quot;diana&quot;,     action = &quot;add&quot;) NULL</p>
+<p>Expected output: If ‘action=&quot;add&quot;’, returns the updated ‘exposomicset’. If ‘action=&quot;get&quot;’, returns a list with: sample_cluster: A hierarchical clustering object (‘hclust’). sample_groups: A named vector of sample cluster assignments.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: 502 complete-case participants</p>
+<p>Parameters: Four exposures; user_k=3; clustering_approach=&#39;diana&#39;; action=&#39;add&#39;</p>
+<pre><code>
+tidyexposomics::run_cluster_samples(copy, exposure_cols=exposure_cols, user_k=3, action=&#39;add&#39;)
+</code></pre>
+<p>Packages: tidyexposomics; dynamicTreeCut; densityClust</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>Cluster metadata added to a returned copy</p>
+<p>Saved output: <a href="../../documentation/reproducibility.html#data-and-model-objects">run_cluster_samples.rds</a></p>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: MultiAssayExperiment created with tidyexposomics structure (exposures in colData; omics as experiments)</p>
+<p>Mutation/output behavior from installed help and code review: Action dependent: add stores results/metadata in returned MAE; get returns results</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

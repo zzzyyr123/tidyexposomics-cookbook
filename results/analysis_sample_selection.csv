@@ -1,0 +1,4 @@
+"stage","n_retained","n_excluded_at_stage"
+"Source cohort",1000,0
+"Complete on four exposures, age/sex/BMI/smoking and two phenotypes",958,42
+"Also complete on the 18 selected molecular features",502,456

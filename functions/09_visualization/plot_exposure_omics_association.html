@@ -1,0 +1,37 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>plot_exposure_omics_association.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto;margin:1rem 0}.report-figure img{max-width:100%}.report-figure.wide-figure img{width:1600px;max-width:none}figcaption{font-size:.9rem;text-align:center}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>plot_exposure_omics_association</code></h1>
+<h2>Overview</h2>
+<p>Plots the number of significant exposure-omics associations, grouped either by exposure or the exposure category.</p>
+<p>Scientific question and workbench role: Visualization stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>What does Plots the number of significant exposure-omics associations, grouped either by exposure or the exposure category. show for the documented synthetic input?</p>
+<h2>Methodology</h2>
+<p>exposomicset: A ‘MultiAssayExperiment’ object containing association results. plot_type: Character. One of ‘&quot;exposures&quot;’ or ‘&quot;category&quot;’. Controls whether associations are summarized per exposure or per exposure category. Defaults to ‘&quot;exposures&quot;’. pval_col: Character. Name of the column used for p-value filtering. Defaults to ‘&quot;p_adjust&quot;’. pval_thresh: Numeric. Significance threshold applied to ‘pval_col’. Rows with values below this threshold are retained. Defaults to ‘0.05’.</p>
+<p>Installed signature: function (exposomicset, plot_type = c(&quot;exposures&quot;, &quot;category&quot;),     pval_col = &quot;p_adjust&quot;, pval_thresh = 0.05) NULL</p>
+<p>Expected output: A ‘ggplot’ object.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: Stored limma exposure-omics results</p>
+<p>Parameters: pval_thresh=1 to display estimated associations</p>
+<pre><code>
+tidyexposomics::plot_exposure_omics_association(omics_assoc, plot_type=&#39;exposures&#39;, pval_thresh=1)
+</code></pre>
+<p>Packages: tidyexposomics 1.0.0; ggplot2</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>Rendered plot_exposure_omics_association.png at 12 x 8 inches; PDF: plot_exposure_omics_association.pdf</p>
+<p>Saved output: <a href="../../figures/png/plot_exposure_omics_association.png">plot_exposure_omics_association.png</a>, <a href="../../figures/pdf/plot_exposure_omics_association.pdf">plot_exposure_omics_association.pdf</a></p>
+<figure class="report-figure"><a class="figure-link" href="../../figures/png/plot_exposure_omics_association.png" target="_blank"><img src="../../figures/png/plot_exposure_omics_association.png" alt="plot_exposure_omics_association" loading="lazy"></a><figcaption><a href="../../figures/png/plot_exposure_omics_association.png" target="_blank">View original figure</a></figcaption></figure>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: MultiAssayExperiment created with tidyexposomics structure (exposures in colData; omics as experiments)</p>
+<p>Mutation/output behavior from installed help and code review: No MAE data modification documented; returns a result, plot, app or extracted view</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

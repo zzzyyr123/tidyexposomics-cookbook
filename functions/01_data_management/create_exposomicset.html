@@ -1,0 +1,36 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>create_exposomicset.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>create_exposomicset</code></h1>
+<h2>Overview</h2>
+<p>Constructs a ‘MultiAssayExperiment’ object from exposure data and optionally omics datasets, ensuring proper formatting and alignment of samples and features. For epidemiology-only workflows, omics data can be omitted.</p>
+<p>Scientific question and workbench role: Data construction and data manipulation stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>What does Constructs a ‘MultiAssayExperiment’ object from exposure data and optionally omics datasets, ensuring proper formatting and alignment of samples and features. For epidemiology-only workflows, omics data can be omitted. show for the documented synthetic input?</p>
+<h2>Methodology</h2>
+<p>codebook: A data frame containing variable information metadata. exposure: A data frame containing exposure data, with rows as samples and columns as variables. omics: An optional list of matrices or a single matrix representing omics data. Each matrix should have samples as columns and features as rows. If ‘NULL’, creates an exposure-only exposomicset. Default is ‘NULL’. row_data: An optional list of ‘DataFrame’ objects providing feature metadata for each omics dataset. If ‘NULL’, row metadata is generated automatically. Default is ‘NULL’.</p>
+<p>Installed signature: function (codebook, exposure, omics = NULL, row_data = NULL) NULL</p>
+<p>Expected output: A ‘MultiAssayExperiment’ object containing the formatted exposure and optionally omics datasets.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: 502 complete participants; four exposure variables and three six-feature molecular blocks</p>
+<p>Parameters: Outcome-blind top-variance six features per molecular block; complete cases on 4 exposures, 18 selected omics features, covariates and outcomes</p>
+<pre><code>
+tidyexposomics::create_exposomicset(codebook, pkg_exposure, pkg_omics, row_data)
+</code></pre>
+<p>Packages: tidyexposomics 1.0.0</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>Valid MAE: 502 participants; 6,6,6 features per view</p>
+<p>Saved output: <a href="../../documentation/reproducibility.html#data-and-model-objects">create_exposomicset.rds</a></p>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: Codebook data.frame plus exposure data.frame (participant rows); optional omics matrix/list</p>
+<p>Mutation/output behavior from installed help and code review: No MAE data modification documented; returns a result, plot, app or extracted view</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>run_association.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>run_association</code></h1>
+<h2>Overview</h2>
+<p>Perform GLM-based association testing between a specified outcome and features from exposures, omics, or latent factors. Automatically adjusts for covariates and supports both Gaussian and binomial models.</p>
+<p>Scientific question and workbench role: Association and correlation stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>Which selected synthetic exposures are associated with health inflammation after adjustment for age, sex, BMI, and smoking?</p>
+<h2>Methodology</h2>
+<p>exposomicset: A ‘MultiAssayExperiment’ object containing data and metadata. outcome: The outcome variable name (must be in ‘colData’). source: Source of features to test. One of ‘&quot;omics&quot;’, ‘&quot;exposures&quot;’, ‘&quot;factors&quot;’. covariates: Optional vector of covariate names to include in the model. feature_set: Optional character vector of exposure or GO terms to test. log_trans: Optional boolean value dictating whether or not to log2 transform omics features. top_n: Optional integer: if using omics source, select top ‘n’ most variable features. family: GLM family; ‘&quot;gaussian&quot;’ or ‘&quot;binomial&quot;’. correction_method: Method for p-value adjustment (default: ‘&quot;fdr&quot;’). action: If ‘&quot;add&quot;’ (default), saves results to metadata; else returns results as list. feature_col: The column in ‘rowData’ for matching gene symbols or IDs. mirna_assays: Optional character vector of assays to exclude when extracting GO terms.</p>
+<p>Installed signature: function (exposomicset, outcome, source = c(&quot;omics&quot;, &quot;exposures&quot;,     &quot;factors&quot;), covariates = NULL, feature_set = NULL, log_trans = TRUE,     top_n = NULL, family = &quot;gaussian&quot;, correction_method = &quot;fdr&quot;,     action = &quot;add&quot;, feature_col = NULL, mirna_assays = NULL) NULL</p>
+<p>Expected output: If ‘action = &quot;add&quot;’, returns updated ‘MultiAssayExperiment’. Otherwise, returns a list of: • ‘results_df’: tidy summary of associations • ‘covariates’: the covariates used • ‘model_data’: model matrix used in the GLMs</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: 502 complete-case participants</p>
+<p>Parameters: Gaussian GLM; outcome=health_inflammation_score; four exposures; age/sex/BMI/smoking; BH correction; action=&#39;add&#39;</p>
+<pre><code>
+tidyexposomics::run_association(copy, outcome=&#39;health_inflammation_score&#39;, source=&#39;exposures&#39;, covariates=c(&#39;age&#39;,&#39;sex&#39;,&#39;bmi&#39;,&#39;smoking&#39;), feature_set=exposure_cols, family=&#39;gaussian&#39;, correction_method=&#39;BH&#39;, action=&#39;add&#39;)
+</code></pre>
+<p>Packages: tidyexposomics; broom; stats</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>Stored exposure association results</p>
+<p>Saved output: No result file generated.</p>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: MultiAssayExperiment created with tidyexposomics structure (exposures in colData; omics as experiments)</p>
+<p>Mutation/output behavior from installed help and code review: Action dependent: add stores results/metadata in returned MAE; get returns results</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

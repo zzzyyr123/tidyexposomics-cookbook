@@ -1,0 +1,5 @@
+assay,object_name,n_features,feature_ids,measurement_and_missingness
+Environmental exposures,environmental_exposures,40,8 air + 8 metal + 8 pesticide + 8 consumer chemical + 8 null exposures,"Standardized synthetic scores; no environmental measurement units/codebook supplied. Within each non-null cluster, features share a latent driver; IDs ending 03/07 are exponentiated before standardization. Null exposures have no planted direct molecular edge, but share age/deprivation terms."
+Immune markers,immune_features,30,8 named markers + 22 generic immune_marker features,Continuous synthetic measurements; IL6 and CRP right-skewed then standardized; 2% exact-rate MCAR; first five markers batch-shifted.
+Metabolomics,metabolomic_features,100,metabolite_001–metabolite_100,Continuous synthetic features; first 15 right-skewed; 5% exact-rate MCAR; first 12 batch-shifted.
+Transcriptomics,transcriptomic_features,200,transcript_001–transcript_200,Continuous synthetic features; first 20 heavy-tailed; 3% exact-rate MCAR; first 15 batch-shifted.

@@ -1,0 +1,3 @@
+assay_name,feature_id,identifier_namespace,annotation,annotation_source,annotation_version
+transcriptomics,GENE_SYNTH_A,SYNTHETIC,Example feature A,synthetic_template,NA
+transcriptomics,GENE_SYNTH_B,SYNTHETIC,Example feature B,synthetic_template,NA

@@ -1,0 +1,18 @@
+data_role,variable,description,coding_or_distribution,notes
+Participant metadata,participant_id,Synthetic participant identifier,SYN0001–SYN1000,ID; not a covariate
+Covariate,age,Age,"integer; years; truncated normal (46,14), range 18–85",Continuous; generator-coded years
+Covariate,sex,Simulated sex category,factor: female/male; Bernoulli male probability 0.49,Categorical; synthetic encoding
+Covariate,bmi,Body mass index,continuous; kg/m² scale implied by variable name; normal residual SD 4.1,Continuous synthetic measure
+Covariate,smoking,Smoking status,factor: never/former/current; current status covariate-dependent,Categorical
+Covariate,alcohol_use,Alcohol-use category,factor: none/moderate/frequent,"Categorical; simulation categories, no clinical thresholds"
+Covariate,education_score,Education score,standardized continuous score; lower with deprivation,Continuous synthetic score
+Covariate,physical_activity,Physical activity score,nonnegative continuous score; age/smoking-associated,Continuous synthetic score; unit not specified in generator
+Covariate,diet_quality,Diet quality,continuous 0–100; 10 MCAR missing values,Continuous synthetic score
+Covariate,region,Region type,factor: rural/urban; urban probability 0.68,Categorical
+Covariate,deprivation_index,Deprivation index,standardized continuous score; related to urban region,Continuous synthetic score
+Technical metadata,batch,Simulated technical batch,factor: batch_A/B/C with probabilities .40/.35/.25,Technical covariate; offsets applied to selected assay features
+Phenotype,health_inflammation_score,Continuous inflammation phenotype,.55×IL6 + .35×CRP + .18×zBMI + .12×zAge + Gaussian noise,Continuous; synthetic composite
+Phenotype,health_asthma,Binary asthma-like outcome,Bernoulli with logit −2.3 + .45×air_01 + .65×eosinophils + .50×current smoking,Binary; synthetic outcome
+Phenotype,health_metabolic_risk,Continuous metabolic-risk phenotype,.55×zBMI + .52×metabolite_001 + .24×metabolite_006 + noise,Continuous; synthetic composite
+Phenotype,health_liver_enzyme,Continuous liver-enzyme phenotype,.28×metal_01 + .48×metabolite_003 + .15×zBMI + noise,Continuous; synthetic composite
+Phenotype,health_infection_risk,Binary infection-risk phenotype,Bernoulli with logit −2 + .018×(age−46) − .60×IFNG,Binary; synthetic outcome

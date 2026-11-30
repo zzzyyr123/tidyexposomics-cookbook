@@ -1,0 +1,36 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>run_multiomics_integration.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>run_multiomics_integration</code></h1>
+<h2>Overview</h2>
+<p>Performs multi-omics integration using one of several available methods: MOFA, MCIA, RGCCA, or DIABLO. This function takes a ‘MultiAssayExperiment’ object with two or more assays and computes shared latent factors across omics layers.</p>
+<p>Scientific question and workbench role: Multi-omics integration stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>What low-dimensional or multiblock structure can the supported methods extract from the selected synthetic views?</p>
+<h2>Methodology</h2>
+<p>exposomicset: A ‘MultiAssayExperiment’ object with at least two assays. method: Character. Integration method to use. Options are ‘&quot;MOFA&quot;’, ‘&quot;MCIA&quot;’, ‘&quot;RGCCA&quot;’, or ‘&quot;DIABLO&quot;’. n_factors: Integer. Number of latent factors/components to compute. Default is 10. scale: Logical. Whether to scale each assay before integration. Default is ‘TRUE’. outcome: Character. Required if ‘method = &quot;DIABLO&quot;’. Name of outcome variable in ‘colData’ used for supervised integration. max.iter: numeric. Option to increase the number of iterations for ‘mixOmics::block.splsda’ the default is 500. near.zero.var: Logical. Option to remove variables with near zero variance for ‘mixOmics::block.splsda’, default is ‘TRUE’ . action: Character. Whether to ‘&quot;add&quot;’ results to the metadata or ‘&quot;get&quot;’ them as a list. Default is ‘&quot;add&quot;’.</p>
+<p>Installed signature: function (exposomicset, method = &quot;MCIA&quot;, n_factors = 10, scale = TRUE,     outcome = NULL, max.iter = 500, near.zero.var = TRUE, action = &quot;add&quot;) NULL</p>
+<p>Expected output: If ‘action = &quot;add&quot;’, returns a ‘MultiAssayExperiment’ with integration results stored in ‘metadata(exposomicset)$multiomics_integration$integration_results’. If ‘action = &quot;get&quot;’, returns a list with integration ‘method’ and ‘result’.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: 502 participants; three six-feature molecular views</p>
+<p>Parameters: MCIA, RGCCA, DIABLO (outcome asthma), and MOFA executed independently; scale=TRUE</p>
+<pre><code>
+tidyexposomics::run_multiomics_integration(copy, method=c(&#39;MCIA&#39;,&#39;RGCCA&#39;,&#39;DIABLO&#39;,&#39;MOFA&#39;), scale=TRUE, action=&#39;get&#39;); n_factors=5 for MOFA
+</code></pre>
+<p>Packages: nipalsMCIA; RGCCA; mixOmics; MOFA2; reticulate</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>MCIA:NipalsResult; RGCCA:rgcca; DIABLO:block.splsda; MOFA:MOFA</p>
+<p>Saved output: <a href="../../documentation/reproducibility.html#data-and-model-objects">integration_MCIA.rds</a>, <a href="../../documentation/reproducibility.html#data-and-model-objects">integration_RGCCA.rds</a>, <a href="../../documentation/reproducibility.html#data-and-model-objects">integration_DIABLO.rds</a>, <a href="../../documentation/reproducibility.html#data-and-model-objects">integration_MOFA.rds</a></p>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: MultiAssayExperiment created with tidyexposomics structure (exposures in colData; omics as experiments)</p>
+<p>Mutation/output behavior from installed help and code review: Action dependent: add stores results/metadata in returned MAE; get returns results</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

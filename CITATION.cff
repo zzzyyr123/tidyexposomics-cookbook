@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Draft citation metadata. Replace the author placeholders and confirm publication details before public release."
+title: "tidyexposomics Scientific Cookbook"
+version: "1.0.0"
+date-released: "2026-11-30"
+abstract: >-
+  A scientific educational resource demonstrating tidyexposomics methods on a
+  reproducible synthetic environmental epidemiology and multi-omics cohort.
+  All cohort data and results are synthetic and do not represent real
+  populations or validated biological findings.
+authors:
+  - family-names: "[AUTHOR FAMILY NAME — confirm]"
+    given-names: "[AUTHOR GIVEN NAME — confirm]"
+    affiliation: "[AFFILIATION — confirm or remove]"

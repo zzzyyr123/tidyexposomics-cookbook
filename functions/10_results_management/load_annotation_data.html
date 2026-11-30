@@ -1,0 +1,36 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>load_annotation_data.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>load_annotation_data</code></h1>
+<h2>Overview</h2>
+<p>Downloads and loads ‘chebi’, ‘ecto’, and ‘hpo’.</p>
+<p>Scientific question and workbench role: Ontology annotation and auxiliary utilities stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>What does Downloads and loads ‘chebi’, ‘ecto’, and ‘hpo’. show for the documented synthetic input?</p>
+<h2>Methodology</h2>
+<p>to_load: Character vector indicating which ontology to load. verbose: Logical; print messages. validate: Logical; validate MD5 checksum.</p>
+<p>Installed signature: function (to_load = c(&quot;all&quot;, &quot;chebi&quot;, &quot;ecto&quot;, &quot;hpo&quot;), verbose = TRUE,     validate = TRUE) NULL</p>
+<p>Expected output: A named list of ontology objects.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Requires external data or network access</p>
+<p>Input: Existing synthetic analysis cohort; no fabricated auxiliary result</p>
+<p>Parameters: See installed signature and documented arguments below.</p>
+<pre><code>
+# Not executed: Delegates to external annotation dataset loading; no request was made.
+</code></pre>
+<p>Packages: tidyexposomics 1.0.0 and the project renv library; see installation manifest.</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>Delegates to external annotation dataset loading; no request was made.</p>
+<p>Saved output: No result file generated.</p>
+<h2>Scientific interpretation</h2>
+<p>No result is interpreted because the function was requires external data or network access . The documented limitation/error is recorded above; no output was fabricated.</p>
+<h2>Limitations</h2>
+<p>Input requirement: Annotation data selector (may download/cache data)</p>
+<p>Mutation/output behavior from installed help and code review: External/cache data access</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

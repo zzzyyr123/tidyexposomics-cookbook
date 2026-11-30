@@ -1,0 +1,5 @@
+"experiment","features","assay_samples","mapped_primary_ids"
+"environmental_exposures",40,1000,1000
+"immune_features",30,1000,1000
+"metabolomic_features",100,1000,1000
+"transcriptomic_features",200,1000,1000

@@ -1,0 +1,349 @@
+package,version,lock_version,lock_status
+abind,1.4-8,1.4-8,Matches lockfile
+aisdk,1.4.12,,Installed but absent from renv.lock
+AnnotationDbi,1.74.0,,Installed but absent from renv.lock
+ape,5.8-1,,Installed but absent from renv.lock
+aplot,0.3.2,,Installed but absent from renv.lock
+askpass,1.2.1,1.2.1,Matches lockfile
+assertthat,0.2.1,0.2.1,Matches lockfile
+audio,0.1-12,,Installed but absent from renv.lock
+backports,1.5.1,1.5.1,Matches lockfile
+base64enc,0.1-6,0.1-6,Matches lockfile
+basilisk,1.24.0,,Installed but absent from renv.lock
+beepr,2.0.1,,Installed but absent from renv.lock
+BH,1.90.0-1,1.90.0-1,Matches lockfile
+Biobase,2.72.0,2.72.0,Matches lockfile
+BiocBaseUtils,1.14.2,1.14.2,Matches lockfile
+BiocFileCache,3.2.0,3.2.0,Matches lockfile
+BiocGenerics,0.58.1,0.58.1,Matches lockfile
+biocmake,1.4.0,,Installed but absent from renv.lock
+BiocManager,1.30.27,1.30.27,Matches lockfile
+BiocParallel,1.46.0,1.46.0,Matches lockfile
+BiocVersion,3.23.1,3.23.1,Matches lockfile
+Biostrings,2.80.2,,Installed but absent from renv.lock
+bit,4.6.0,4.6.0,Matches lockfile
+bit64,4.8.6,4.8.6,Matches lockfile
+blob,1.3.0,1.3.0,Matches lockfile
+brio,1.1.5,,Installed but absent from renv.lock
+broom,1.0.13,1.0.13,Matches lockfile
+bslib,0.12.0,0.12.0,Matches lockfile
+cachem,1.1.0,1.1.0,Matches lockfile
+callr,3.8.0,,Installed but absent from renv.lock
+car,3.1-5,3.1-5,Matches lockfile
+carData,3.0-6,3.0-6,Matches lockfile
+caret,7.1-0,7.1-0,Matches lockfile
+charport,0.2.0,,Installed but absent from renv.lock
+checkmate,2.3.4,2.3.4,Matches lockfile
+circlize,0.4.18,,Installed but absent from renv.lock
+cli,3.6.6,3.6.6,Matches lockfile
+clipr,0.8.1,0.8.1,Matches lockfile
+clock,0.7.4,0.7.4,Matches lockfile
+clue,0.3-68,,Installed but absent from renv.lock
+clusterProfiler,4.20.3,,Installed but absent from renv.lock
+colorspace,2.1-4,2.1-4,Matches lockfile
+commonmark,2.0.0,2.0.0,Matches lockfile
+ComplexHeatmap,2.28.0,,Installed but absent from renv.lock
+corpcor,1.6.10,1.6.10,Matches lockfile
+corrplot,0.95,0.95,Matches lockfile
+cowplot,1.2.0,1.2.0,Matches lockfile
+cpp11,0.5.5,0.5.5,Matches lockfile
+crayon,1.5.3,1.5.3,Matches lockfile
+crosstalk,1.2.2,1.2.2,Matches lockfile
+curl,8.1.0,8.1.0,Matches lockfile
+data.table,1.18.6.1,1.18.6.1,Matches lockfile
+DBI,1.3.0,1.3.0,Matches lockfile
+dbplyr,2.6.0,2.6.0,Matches lockfile
+dcurver,0.9.3,,Installed but absent from renv.lock
+DelayedArray,0.38.2,0.38.2,Matches lockfile
+dendextend,1.19.1,1.19.1,Matches lockfile
+densityClust,0.3.3,,Installed but absent from renv.lock
+Deriv,4.3.6,4.3.6,Matches lockfile
+desc,1.4.3,,Installed but absent from renv.lock
+DESeq2,1.52.0,,Installed but absent from renv.lock
+diagram,1.6.5,1.6.5,Matches lockfile
+diffobj,0.3.10,,Installed but absent from renv.lock
+digest,0.6.39,0.6.39,Matches lockfile
+dir.expiry,1.20.0,,Installed but absent from renv.lock
+doBy,4.7.2,4.7.2,Matches lockfile
+doParallel,1.0.17,,Installed but absent from renv.lock
+doRNG,1.8.6.3,,Installed but absent from renv.lock
+DOSE,4.6.0,,Installed but absent from renv.lock
+dplyr,1.2.1,1.2.1,Matches lockfile
+dqrng,0.4.1,,Installed but absent from renv.lock
+DT,0.34.0,0.34.0,Matches lockfile
+dynamicTreeCut,1.63-1,,Installed but absent from renv.lock
+e1071,1.7-17,1.7-17,Matches lockfile
+edgeR,4.10.7,,Installed but absent from renv.lock
+ellipse,0.5.0,0.5.0,Matches lockfile
+emmeans,2.0.4,2.0.4,Matches lockfile
+enrichit,0.2.7,,Installed but absent from renv.lock
+enrichplot,1.32.1,,Installed but absent from renv.lock
+estimability,2.0.0,2.0.0,Matches lockfile
+evaluate,1.0.5,1.0.5,Matches lockfile
+factoextra,2.2.0,2.2.0,Matches lockfile
+FactoMineR,2.18,2.18,Matches lockfile
+farver,2.1.2,2.1.2,Matches lockfile
+fastmap,1.2.0,1.2.0,Matches lockfile
+fastmatch,1.1-8,,Installed but absent from renv.lock
+fenr,1.10.3,1.10.3,Matches lockfile
+fgsea,1.38.0,,Installed but absent from renv.lock
+filelock,1.0.3,1.0.3,Matches lockfile
+flashClust,1.1-4,1.1-4,Matches lockfile
+FNN,1.1.4.1,,Installed but absent from renv.lock
+fontawesome,0.5.3,0.5.3,Matches lockfile
+fontBitstreamVera,0.1.1,,Installed but absent from renv.lock
+fontLiberation,0.1.0,,Installed but absent from renv.lock
+fontquiver,0.2.1,,Installed but absent from renv.lock
+forcats,1.0.1,1.0.1,Matches lockfile
+foreach,1.5.2,1.5.2,Matches lockfile
+forecast,9.0.2,9.0.2,Matches lockfile
+formatR,1.14,1.14,Matches lockfile
+Formula,1.2-6,1.2-6,Matches lockfile
+fracdiff,1.5-4,1.5-4,Matches lockfile
+fs,2.1.0,2.1.0,Matches lockfile
+futile.logger,1.4.9,1.4.9,Matches lockfile
+futile.options,1.0.1,1.0.1,Matches lockfile
+future,1.82.0,1.82.0,Matches lockfile
+future.apply,1.21.0,1.21.0,Matches lockfile
+gdtools,0.6.0,,Installed but absent from renv.lock
+generics,0.1.4,0.1.4,Matches lockfile
+GenomicRanges,1.64.0,1.64.0,Matches lockfile
+GetoptLong,1.1.1,,Installed but absent from renv.lock
+ggforce,0.5.0,,Installed but absent from renv.lock
+ggfun,0.2.2,,Installed but absent from renv.lock
+ggh4x,0.3.1,,Installed but absent from renv.lock
+ggiraph,0.9.7,,Installed but absent from renv.lock
+ggnewscale,0.5.2,,Installed but absent from renv.lock
+ggplot2,4.0.4,4.0.4,Matches lockfile
+ggplotify,0.1.4,,Installed but absent from renv.lock
+ggpubr,1.0.0,1.0.0,Matches lockfile
+ggraph,2.2.2,,Installed but absent from renv.lock
+ggrepel,0.9.8,0.9.8,Matches lockfile
+ggridges,0.5.7,,Installed but absent from renv.lock
+ggsci,5.2.0,5.2.0,Matches lockfile
+ggsignif,0.6.4,0.6.4,Matches lockfile
+ggtangle,0.1.5,,Installed but absent from renv.lock
+ggtree,4.2.1,,Installed but absent from renv.lock
+ggvenn,0.1.19,,Installed but absent from renv.lock
+glmnet,5.2,,Installed but absent from renv.lock
+GlobalOptions,0.1.4,,Installed but absent from renv.lock
+globals,0.20.0,0.20.0,Matches lockfile
+glue,1.8.1,1.8.1,Matches lockfile
+GO.db,3.23.1,,Installed but absent from renv.lock
+GOSemSim,2.38.3,,Installed but absent from renv.lock
+gower,1.0.2,1.0.2,Matches lockfile
+GPArotation,2026.8-2,,Installed but absent from renv.lock
+graphlayouts,1.2.5,,Installed but absent from renv.lock
+gridExtra,2.3.1,2.3.1,Matches lockfile
+gridGraphics,0.5-1,,Installed but absent from renv.lock
+gson,0.2.2,,Installed but absent from renv.lock
+gtable,0.3.6,0.3.6,Matches lockfile
+h5mread,1.4.1,,Installed but absent from renv.lock
+hardhat,1.4.3,1.4.3,Matches lockfile
+haven,2.5.5,,Installed but absent from renv.lock
+HDF5Array,1.40.0,,Installed but absent from renv.lock
+here,1.0.2,,Installed but absent from renv.lock
+highr,0.12,0.12,Matches lockfile
+Hmisc,5.3-1,5.3-1,Matches lockfile
+hms,1.1.4,1.1.4,Matches lockfile
+htmlTable,2.5.0,2.5.0,Matches lockfile
+htmltools,0.5.9,0.5.9,Matches lockfile
+htmlwidgets,1.6.4,1.6.4,Matches lockfile
+httpuv,1.6.17,1.6.17,Matches lockfile
+httr,1.4.9,1.4.9,Matches lockfile
+httr2,1.3.0,1.3.0,Matches lockfile
+igraph,2.3.4,2.3.4,Matches lockfile
+impute,1.86.0,,Installed but absent from renv.lock
+ipred,0.9-16,0.9-16,Matches lockfile
+IRanges,2.46.0,2.46.0,Matches lockfile
+irlba,2.4.1,2.4.1,Matches lockfile
+isoband,0.3.0,0.3.0,Matches lockfile
+iterators,1.0.14,1.0.14,Matches lockfile
+itertools,0.1-3,,Installed but absent from renv.lock
+janeaustenr,1.0.0,,Installed but absent from renv.lock
+janitor,2.2.1,,Installed but absent from renv.lock
+jomo,2.7-6,,Installed but absent from renv.lock
+jquerylib,0.1.4,0.1.4,Matches lockfile
+jsonlite,2.0.0,2.0.0,Matches lockfile
+KEGGREST,1.52.2,,Installed but absent from renv.lock
+knitr,1.52,1.52,Matches lockfile
+labeling,0.4.3,0.4.3,Matches lockfile
+lambda.r,1.2.6,1.2.6,Matches lockfile
+later,1.4.8,1.4.8,Matches lockfile
+lava,1.11,1.11,Matches lockfile
+lazyeval,0.2.3,0.2.3,Matches lockfile
+leaps,3.2,3.2,Matches lockfile
+lifecycle,1.0.5,1.0.5,Matches lockfile
+limma,3.68.5,3.68.5,Matches lockfile
+listenv,1.1.0,1.1.0,Matches lockfile
+lme4,2.1-0,2.1-0,Matches lockfile
+lmtest,0.9-40,0.9-40,Matches lockfile
+locfit,1.5-9.12,,Installed but absent from renv.lock
+lubridate,1.9.5,1.9.5,Matches lockfile
+magrittr,2.0.5,2.0.5,Matches lockfile
+MatrixGenerics,1.24.0,1.24.0,Matches lockfile
+MatrixModels,0.5-4,0.5-4,Matches lockfile
+matrixStats,1.5.0,1.5.0,Matches lockfile
+memoise,2.0.1,2.0.1,Matches lockfile
+mice,3.19.0,,Installed but absent from renv.lock
+mime,0.13,0.13,Matches lockfile
+minqa,1.2.8,1.2.8,Matches lockfile
+mirt,1.48,,Installed but absent from renv.lock
+missForest,1.6.1,,Installed but absent from renv.lock
+mitml,0.4-5,,Installed but absent from renv.lock
+mixOmics,6.36.0,6.36.0,Matches lockfile
+modelr,0.1.11,0.1.11,Matches lockfile
+MOFA2,1.22.1,,Installed but absent from renv.lock
+multcompView,0.1-12,0.1-12,Matches lockfile
+MultiAssayExperiment,1.38.0,1.38.0,Matches lockfile
+mvtnorm,1.4-2,1.4-2,Matches lockfile
+naniar,1.1.0,1.1.0,Matches lockfile
+nipalsMCIA,1.10.0,,Installed but absent from renv.lock
+nloptr,2.2.1,2.2.1,Matches lockfile
+norm,1.0-11.1,1.0-11.1,Matches lockfile
+numDeriv,2016.8-1.1,2016.8-1.1,Matches lockfile
+openssl,2.6.0,2.6.0,Matches lockfile
+openxlsx,4.2.9,,Installed but absent from renv.lock
+ordinal,2026.7-26,,Installed but absent from renv.lock
+org.Hs.eg.db,3.23.1,,Installed but absent from renv.lock
+otel,0.3.0,0.3.0,Matches lockfile
+pan,2.0,,Installed but absent from renv.lock
+parallelly,1.50.0,1.50.0,Matches lockfile
+patchwork,1.3.2,,Installed but absent from renv.lock
+pbapply,1.7-5,1.7-5,Matches lockfile
+pbkrtest,0.5.5,0.5.5,Matches lockfile
+permute,0.10-1,,Installed but absent from renv.lock
+pheatmap,1.0.13,,Installed but absent from renv.lock
+pillar,1.11.1,1.11.1,Matches lockfile
+pkgbuild,1.4.8,,Installed but absent from renv.lock
+pkgconfig,2.0.3,2.0.3,Matches lockfile
+pkgload,1.5.3,,Installed but absent from renv.lock
+plotly,4.12.1,4.12.1,Matches lockfile
+plyr,1.8.9,1.8.9,Matches lockfile
+png,0.1-9,,Installed but absent from renv.lock
+polyclip,1.10-7,,Installed but absent from renv.lock
+polynom,1.4-1,1.4-1,Matches lockfile
+pracma,2.4.6,,Installed but absent from renv.lock
+praise,1.0.0,,Installed but absent from renv.lock
+prettyunits,1.2.0,1.2.0,Matches lockfile
+processx,3.10.0,,Installed but absent from renv.lock
+prodlim,2026.03.11,2026.03.11,Matches lockfile
+progress,1.2.3,1.2.3,Matches lockfile
+progressr,1.1.0,1.1.0,Matches lockfile
+promises,1.5.0,1.5.0,Matches lockfile
+proxy,0.4-29,0.4-29,Matches lockfile
+ps,1.9.3,,Installed but absent from renv.lock
+purrr,1.2.2,1.2.2,Matches lockfile
+qs2,0.4.0,,Installed but absent from renv.lock
+quantreg,6.1,6.1,Matches lockfile
+qvalue,2.44.0,,Installed but absent from renv.lock
+R.methodsS3,1.8.2,,Installed but absent from renv.lock
+R.oo,1.27.1,,Installed but absent from renv.lock
+R.utils,2.13.0,,Installed but absent from renv.lock
+R6,2.6.1,2.6.1,Matches lockfile
+randomForest,4.7-1.2,,Installed but absent from renv.lock
+ranger,0.18.0,,Installed but absent from renv.lock
+rappdirs,0.3.4,0.3.4,Matches lockfile
+rARPACK,0.11-0,0.11-0,Matches lockfile
+rbibutils,2.4.1,2.4.1,Matches lockfile
+RColorBrewer,1.1-3,1.1-3,Matches lockfile
+Rcpp,1.1.2,1.1.2,Matches lockfile
+RcppAnnoy,0.0.23,,Installed but absent from renv.lock
+RcppArmadillo,15.6.2-1,15.6.2-1,Matches lockfile
+RcppEigen,0.3.4.0.2,0.3.4.0.2,Matches lockfile
+RcppParallel,6.2.1,,Installed but absent from renv.lock
+RcppProgress,0.4.2,,Installed but absent from renv.lock
+RcppTOML,0.2.3,,Installed but absent from renv.lock
+Rdpack,2.6.6,2.6.6,Matches lockfile
+readr,2.2.0,2.2.0,Matches lockfile
+recipes,1.4.0,1.4.0,Matches lockfile
+reformulas,0.4.4,0.4.4,Matches lockfile
+renv,1.3.1,,Installed but absent from renv.lock
+reshape2,1.4.5,1.4.5,Matches lockfile
+reticulate,1.47.0,,Installed but absent from renv.lock
+RGCCA,3.0.3,3.0.3,Matches lockfile
+rgl,1.3.36,1.3.36,Matches lockfile
+rhdf5,2.56.1,,Installed but absent from renv.lock
+rhdf5filters,1.24.1,,Installed but absent from renv.lock
+Rhdf5lib,2.0.0,,Installed but absent from renv.lock
+rjson,0.2.23,,Installed but absent from renv.lock
+rlang,1.3.0,1.3.0,Matches lockfile
+rmarkdown,2.32,2.32,Matches lockfile
+rngtools,1.5.2,,Installed but absent from renv.lock
+rprojroot,2.1.1,,Installed but absent from renv.lock
+RSpectra,0.16-2,0.16-2,Matches lockfile
+RSQLite,3.53.3,3.53.3,Matches lockfile
+rstatix,1.1.0,1.1.0,Matches lockfile
+rstudioapi,0.19.0,0.19.0,Matches lockfile
+Rtsne,0.17,,Installed but absent from renv.lock
+S4Arrays,1.12.1,1.12.1,Matches lockfile
+S4Vectors,0.50.3,0.50.3,Matches lockfile
+S7,1.0.0,1.0.0,Matches lockfile
+sass,0.4.10,0.4.10,Matches lockfile
+scales,1.4.0,1.4.0,Matches lockfile
+scatterpie,0.2.6,,Installed but absent from renv.lock
+scatterplot3d,0.3-45,0.3-45,Matches lockfile
+Seqinfo,1.2.0,1.2.0,Matches lockfile
+sessioninfo,1.2.4,,Installed but absent from renv.lock
+shape,1.4.6.1,1.4.6.1,Matches lockfile
+shiny,1.14.0,1.14.0,Matches lockfile
+showtext,0.9-8,0.9-8,Matches lockfile
+showtextdb,3.0,3.0,Matches lockfile
+SimDesign,2.28,,Installed but absent from renv.lock
+sitmo,2.0.2,,Installed but absent from renv.lock
+snakecase,0.11.1,,Installed but absent from renv.lock
+snow,0.4-4,0.4-4,Matches lockfile
+SnowballC,0.7.1,,Installed but absent from renv.lock
+sourcetools,0.1.7-2,0.1.7-2,Matches lockfile
+SparseArray,1.12.3,1.12.3,Matches lockfile
+SparseM,1.84-2,1.84-2,Matches lockfile
+sparsevctrs,0.4.0,0.4.0,Matches lockfile
+splines2,0.5.4,,Installed but absent from renv.lock
+SQUAREM,2026.1,2026.1,Matches lockfile
+statmod,1.5.2,1.5.2,Matches lockfile
+stringi,1.8.9,1.8.9,Matches lockfile
+stringr,1.6.0,1.6.0,Matches lockfile
+SummarizedExperiment,1.42.0,1.42.0,Matches lockfile
+sys,3.4.3,3.4.3,Matches lockfile
+sysfonts,0.8.9,0.8.9,Matches lockfile
+systemfonts,1.3.3,,Installed but absent from renv.lock
+testthat,3.3.2,,Installed but absent from renv.lock
+tibble,3.3.1,3.3.1,Matches lockfile
+tidybulk,2.2.0,2.2.0,Matches lockfile
+tidydr,0.0.7,,Installed but absent from renv.lock
+tidyexposomics,1.0.0,1.0.0,Matches lockfile
+tidygraph,1.3.1,,Installed but absent from renv.lock
+tidyHeatmap,1.13.1,,Installed but absent from renv.lock
+tidyr,1.3.2,1.3.2,Matches lockfile
+tidyselect,1.2.1,1.2.1,Matches lockfile
+tidytext,0.4.3,,Installed but absent from renv.lock
+tidytree,0.4.9,,Installed but absent from renv.lock
+timechange,0.4.0,0.4.0,Matches lockfile
+timeDate,4052.112,4052.112,Matches lockfile
+tinytex,0.61,0.61,Matches lockfile
+tokenizers,0.3.0,,Installed but absent from renv.lock
+treeio,1.36.1,,Installed but absent from renv.lock
+ttservice,0.5.3,0.5.3,Matches lockfile
+tweenr,2.0.3,,Installed but absent from renv.lock
+tzdb,0.5.0,0.5.0,Matches lockfile
+ucminf,1.2.3,,Installed but absent from renv.lock
+UpSetR,1.4.1,1.4.1,Matches lockfile
+urca,1.3-4,1.3-4,Matches lockfile
+utf8,1.2.6,1.2.6,Matches lockfile
+uwot,0.2.5,,Installed but absent from renv.lock
+vctrs,0.7.3,0.7.3,Matches lockfile
+vegan,2.7-8,,Installed but absent from renv.lock
+viridis,0.6.5,0.6.5,Matches lockfile
+viridisLite,0.4.3,0.4.3,Matches lockfile
+visdat,0.6.1,0.6.1,Matches lockfile
+vroom,1.7.1,1.7.1,Matches lockfile
+waldo,0.6.2,,Installed but absent from renv.lock
+withr,3.0.3,3.0.3,Matches lockfile
+xfun,0.62,0.62,Matches lockfile
+xtable,1.8-8,1.8-8,Matches lockfile
+XVector,0.52.0,0.52.0,Matches lockfile
+yaml,2.3.12,2.3.12,Matches lockfile
+yardstick,1.5.0,1.5.0,Matches lockfile
+yulab.utils,0.2.6,,Installed but absent from renv.lock
+zip,3.0.2,,Installed but absent from renv.lock
+zoo,1.9-1,1.9-1,Matches lockfile

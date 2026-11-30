@@ -1,0 +1,5 @@
+"variable","n_values","n_na","min","max","range","sum","median","mean","se","ci_lower","ci_upper","variance","sd","coef_var","category","description"
+"exposure_air_01",502,0,-3.46,3.72,7.18,-8.17,-0.02,-0.02,0.04,-0.1,0.07,1.01,1,-61.68,"environmental_exposure","Selected synthetic exposure for cookbook demonstration."
+"exposure_air_02",502,0,-2.97,3.05,6.02,-16.05,-0.08,-0.03,0.04,-0.12,0.05,0.97,0.99,-30.82,"environmental_exposure","Selected synthetic exposure for cookbook demonstration."
+"exposure_metal_01",502,0,-3.28,3.05,6.32,18.28,0.02,0.04,0.05,-0.05,0.13,1.03,1.02,27.92,"environmental_exposure","Selected synthetic exposure for cookbook demonstration."
+"exposure_pesticide_01",502,0,-2.42,3.02,5.44,36.24,0.07,0.07,0.04,-0.01,0.16,0.98,0.99,13.72,"environmental_exposure","Selected synthetic exposure for cookbook demonstration."

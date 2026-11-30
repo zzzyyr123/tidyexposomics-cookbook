@@ -1,0 +1,17 @@
+"variable","n_missing","pct_missing"
+"age",0,0
+"sex",0,0
+"bmi",0,0
+"smoking",0,0
+"alcohol_use",0,0
+"education_score",0,0
+"physical_activity",0,0
+"diet_quality",10,1
+"region",0,0
+"deprivation_index",0,0
+"batch",0,0
+"health_inflammation_score",0,0
+"health_asthma",0,0
+"health_metabolic_risk",0,0
+"health_liver_enzyme",0,0
+"health_infection_risk",0,0

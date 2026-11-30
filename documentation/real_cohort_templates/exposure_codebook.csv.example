@@ -1,0 +1,2 @@
+exposure_code,display_name,definition,specimen_matrix,unit,method,lod,loq
+EXP_A,Example analyte A,Synthetic example analyte,urine,ug_L,LCMS,0.1,0.3

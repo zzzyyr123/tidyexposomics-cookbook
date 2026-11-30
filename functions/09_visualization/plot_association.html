@@ -1,0 +1,37 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>plot_association.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto;margin:1rem 0}.report-figure img{max-width:100%}.report-figure.wide-figure img{width:1600px;max-width:none}figcaption{font-size:.9rem;text-align:center}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>plot_association</code></h1>
+<h2>Overview</h2>
+<p>Generates a forest plot for association results from any source stored in the metadata of a ‘MultiAssayExperiment’ object. Supports faceting and visual augmentation with R^2 tiles when available.</p>
+<p>Scientific question and workbench role: Visualization stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>What does Generates a forest plot for association results from any source stored in the metadata of a ‘MultiAssayExperiment’ object. Supports faceting and visual augmentation with R^2 tiles when available. show for the documented synthetic input?</p>
+<h2>Methodology</h2>
+<p>exposomicset: A ‘MultiAssayExperiment’ object containing association results in metadata. source: Character string indicating the association source. One of ‘&quot;omics&quot;’, ‘&quot;exposures&quot;’, ‘&quot;factors&quot;’, or ‘&quot;go_pcs&quot;’. terms: Optional character vector of term names to subset the plot to. Default is ‘NULL’ (include all). filter_col: Column used to assess statistical significance (default: ‘&quot;p.value&quot;’). filter_thresh: Numeric threshold applied to ‘filter_col’ (default: ‘0.05’). direction_filter: Direction of associations to retain. One of ‘&quot;all&quot;’ (default), ‘&quot;up&quot;’, or ‘&quot;down&quot;’. add_r2_tile: Logical; if ‘TRUE’, includes a tile plot for ‘r2_col’ (default: ‘TRUE’). r2_col: Column used for coloring the tile plot (default: ‘&quot;adj_r2&quot;’). facet: Logical; if ‘TRUE’ and ‘source == &quot;go_pcs&quot;’, apply nested faceting by experiment and GO cluster (default: ‘FALSE’). nrow: Integer; number of rows for facet layout if enabled (default: ‘1’). subtitle: Optional subtitle for the plot. If ‘NULL’, automatically generated from covariates used in the model.</p>
+<p>Installed signature: function (exposomicset, source = c(&quot;omics&quot;, &quot;exposures&quot;, &quot;factors&quot;,     &quot;go_pcs&quot;), terms = NULL, filter_col = &quot;p.value&quot;, filter_thresh = 0.05,     direction_filter = &quot;all&quot;, add_r2_tile = TRUE, r2_col = &quot;adj_r2&quot;,     facet = FALSE, nrow = 1, subtitle = NULL) NULL</p>
+<p>Expected output: A ‘ggplot2’ object: either a single forest plot or a composite plot with an R^2 tile strip.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: Stored exposure association results</p>
+<p>Parameters: filter_thresh=1 to display all fitted exposure terms</p>
+<pre><code>
+tidyexposomics::plot_association(association_add, source=&#39;exposures&#39;, filter_thresh=1)
+</code></pre>
+<p>Packages: tidyexposomics 1.0.0; ggplot2</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>Rendered plot_association.png at 10 x 7 inches; PDF: plot_association.pdf</p>
+<p>Saved output: <a href="../../figures/png/plot_association.png">plot_association.png</a>, <a href="../../figures/pdf/plot_association.pdf">plot_association.pdf</a></p>
+<figure class="report-figure"><a class="figure-link" href="../../figures/png/plot_association.png" target="_blank"><img src="../../figures/png/plot_association.png" alt="plot_association" loading="lazy"></a><figcaption><a href="../../figures/png/plot_association.png" target="_blank">View original figure</a></figcaption></figure>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: MultiAssayExperiment created with tidyexposomics structure (exposures in colData; omics as experiments)</p>
+<p>Mutation/output behavior from installed help and code review: No MAE data modification documented; returns a result, plot, app or extracted view</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

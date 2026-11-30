@@ -1,0 +1,37 @@
+exposure,feature,planted_direct_edge,truth_direction,truth_effect_size,truth_effect_scale,observed_estimate,raw_p,BH_adjusted_p,BH_significant_0.05,observed_direction,direction_recovered
+exposure_air_01,immune_crp,no,no planted direct edge,,,0.303040880924152,1.91824792390134e-12,1.15094875434081e-11,yes,positive,not applicable
+exposure_air_01,immune_ifng,no,no planted direct edge,,,0.00692436523448278,0.879572061199917,0.973652469275301,no,positive,not applicable
+exposure_air_01,immune_il10,no,no planted direct edge,,,0.0528227236886421,0.24747137526508,0.468893132081204,no,positive,not applicable
+exposure_air_01,immune_il1b,no,no planted direct edge,,,0.295925274200284,8.49409321126625e-11,4.3683907943655e-10,yes,positive,not applicable
+exposure_air_01,immune_il6,yes,positive,0.7,latent standardized linear,0.550082023230337,2.11814655214942e-46,7.62532758773793e-45,yes,positive,yes
+exposure_air_01,immune_tnf_alpha,no,no planted direct edge,,,-0.00405710617420933,0.936977084436959,0.973652469275301,no,negative,not applicable
+exposure_air_01,metabolite_002,no,no planted direct edge,,,0.0892239241946284,0.0640912373071323,0.177483426388982,no,positive,not applicable
+exposure_air_01,metabolite_006,no,no planted direct edge,,,0.0184769753947133,0.691017232471053,0.845204379771988,no,positive,not applicable
+exposure_air_01,metabolite_008,no,no planted direct edge,,,-0.0296834439459913,0.512619592137793,0.683492789517057,no,negative,not applicable
+exposure_air_01,metabolite_009,no,no planted direct edge,,,0.0418010681734168,0.357697010694952,0.584542104653681,no,positive,not applicable
+exposure_air_01,metabolite_010,no,no planted direct edge,,,0.0384094008374143,0.39658158094696,0.584542104653681,no,positive,not applicable
+exposure_air_01,metabolite_011,no,no planted direct edge,,,0.0381457250687945,0.405932017120612,0.584542104653681,no,positive,not applicable
+exposure_air_01,transcript_001,yes,positive,0.5,latent standardized linear,0.50510196761421,8.23214372433244e-26,9.87857246919893e-25,yes,positive,yes
+exposure_air_01,transcript_002,no,no planted direct edge,,,-0.209894863789283,1.4668867658015e-05,5.28079235688542e-05,yes,negative,not applicable
+exposure_air_01,transcript_003,no,no planted direct edge,,,0.00269674261665137,0.957399848155731,0.973652469275301,no,positive,not applicable
+exposure_air_01,transcript_004,no,no planted direct edge,,,-0.0464794614148396,0.343529459677147,0.584542104653681,no,negative,not applicable
+exposure_air_01,transcript_005,no,no planted direct edge,,,-0.0551649419137831,0.26419660634531,0.475553891421558,no,negative,not applicable
+exposure_air_01,transcript_010,no,no planted direct edge,,,0.100420570743913,0.0385334604188741,0.115600381256622,no,positive,not applicable
+exposure_air_02,immune_crp,yes,positive,0.62,latent standardized linear,0.511098310889352,8.29503392700368e-36,1.49310610686066e-34,yes,positive,yes
+exposure_air_02,immune_ifng,no,no planted direct edge,,,0.0604573669616964,0.18143845797075,0.408236530434187,no,positive,not applicable
+exposure_air_02,immune_il10,no,no planted direct edge,,,0.0647788937513152,0.153612203828997,0.368669289189593,no,positive,not applicable
+exposure_air_02,immune_il1b,no,no planted direct edge,,,0.281923518636947,6.31564155428193e-10,2.84203869942687e-09,yes,positive,not applicable
+exposure_air_02,immune_il6,no,no planted direct edge,,,0.316086914079146,1.10170430704621e-14,7.93227101073272e-14,yes,positive,not applicable
+exposure_air_02,immune_tnf_alpha,no,no planted direct edge,,,-0.001685596573104,0.973652469275301,0.973652469275301,no,negative,not applicable
+exposure_air_02,metabolite_002,no,no planted direct edge,,,0.123927017248396,0.00965485715499598,0.0315977143254414,yes,positive,not applicable
+exposure_air_02,metabolite_006,no,no planted direct edge,,,-0.00568297185260713,0.902214162132243,0.973652469275301,no,negative,not applicable
+exposure_air_02,metabolite_008,no,no planted direct edge,,,-0.071287666459791,0.114456352077273,0.294316333912989,no,negative,not applicable
+exposure_air_02,metabolite_009,no,no planted direct edge,,,-0.0171753491410622,0.704336983143323,0.845204379771988,no,negative,not applicable
+exposure_air_02,metabolite_010,no,no planted direct edge,,,-0.0336975903752147,0.455237297467256,0.630328565723892,no,negative,not applicable
+exposure_air_02,metabolite_011,no,no planted direct edge,,,0.0581094696130724,0.203283620938733,0.430482961987905,no,positive,not applicable
+exposure_air_02,transcript_001,no,no planted direct edge,,,0.301421246263736,3.93803546061736e-09,1.57521418424694e-08,yes,positive,not applicable
+exposure_air_02,transcript_002,yes,negative,-0.38,latent standardized linear,-0.400296518106495,1.38631274094842e-17,1.24768146685358e-16,yes,negative,yes
+exposure_air_02,transcript_003,no,no planted direct edge,,,0.0445913281350044,0.381479350507418,0.584542104653681,no,positive,not applicable
+exposure_air_02,transcript_004,no,no planted direct edge,,,0.00919353662405743,0.850669058910167,0.973652469275301,no,positive,not applicable
+exposure_air_02,transcript_005,no,no planted direct edge,,,-0.0204638961159581,0.670741471649717,0.845204379771988,no,negative,not applicable
+exposure_air_02,transcript_010,no,no planted direct edge,,,0.0603487296193351,0.215254289478084,0.430508578956169,no,positive,not applicable

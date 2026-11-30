@@ -1,0 +1,64 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>run_sensitivity_analysis.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>run_sensitivity_analysis</code></h1>
+<h2>Overview</h2>
+<p>Performs sensitivity analysis by systematically varying statistical methods, scaling strategies, and model formulas (with optional bootstrap sampling) to assess the stability of differentially abundant features.</p>
+<p>Scientific question and workbench role: Sensitivity analysis stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>How do the recorded results behave under the single specified sensitivity configuration?</p>
+<h2>Methodology</h2>
+<p>exposomicset: A ‘MultiAssayExperiment’ containing the assays to analyze. base_formula: The base model formula used for differential analysis. abundance_col: Character. Name of the column in the assays representing abundance. Default is ‘&quot;counts&quot;’. methods: Character vector of differential expression methods. Options include ‘&quot;limma_trend&quot;’ ,‘&quot;limma_voom&quot;’, ‘&quot;DESeq2&quot;’, and ‘&quot;edgeR_quasi_likelihood&quot;’. scaling_methods: Character vector of normalization methods to try. Options include ‘&quot;none&quot;’, ‘&quot;TMM&quot;’, and ‘&quot;quantile&quot;’. contrasts: Optional list of contrasts to apply for differential testing. covariates_to_remove: Optional character vector of covariates to remove from the base formula to generate model variants. pval_col: Name of the column containing p-values or adjusted p-values used to define significance. logfc_col: Name of the column containing log fold changes. pval_threshold: Numeric threshold for significance. Default is 0.05. logFC_threshold: Numeric threshold for absolute log fold change. Default is ‘log2(1)’ (i.e., 0). score_thresh: Optional threshold for the selected stability metric. If not provided, calculated using ‘score_quantile’. score_quantile: Quantile used to define the threshold if ‘score_thresh’ is not provided. Default is 0.9. stability_metric: Character. Name of the column in ‘feature_stability’ to use as the scoring metric. Default is ‘&quot;stability_score&quot;’. action: Whether to ‘&quot;add&quot;’ results to ‘metadata()’ or ‘&quot;get&quot;’ them as a list. Default is ‘&quot;add&quot;’. bootstrap_n: Integer. Number of bootstrap iterations. If 0, no resampling is performed. Default is 1.</p>
+<p>Installed signature: function (exposomicset, base_formula, abundance_col = &quot;counts&quot;,     methods = c(&quot;limma_trend&quot;, &quot;limma_voom&quot;, &quot;DESeq2&quot;, &quot;edgeR_quasi_likelihood&quot;),     scaling_methods = c(&quot;none&quot;, &quot;TMM&quot;, &quot;quantile&quot;), contrasts = NULL,     covariates_to_remove = NULL, pval_col = &quot;adj.P.Val&quot;, logfc_col = &quot;logFC&quot;,     pval_threshold = 0.05, logFC_threshold = log2(1), score_thresh = NULL,     score_quantile = 0.9, stability_metric = &quot;stability_score&quot;,     action = &quot;add&quot;, bootstrap_n = 1) NULL</p>
+<p>Expected output: If ‘action = &quot;add&quot;’, returns a ‘MultiAssayExperiment’ with results stored in ‘metadata(exposomicset)$differential_analysis$sensitivity_analysis’. If ‘action = &quot;get&quot;’, returns a list with three elements: ‘sensitivity_df’ Data frame of all differential results across model/method combinations. ‘feature_stability’ Data frame summarizing feature stability scores. ‘score_thresh’ The threshold used to define stable features.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: 502 participants</p>
+<p>Parameters: formula=~health_asthma; limma_trend; scaling=none; bootstrap_n=1; descriptive method-stability exercise</p>
+<pre><code>
+tidyexposomics::run_sensitivity_analysis(copy, base_formula=~health_asthma, abundance_col=assay_name, methods=&#39;limma_trend&#39;, scaling_methods=&#39;none&#39;, bootstrap_n=1, action=&#39;get&#39;)
+</code></pre>
+<p>Packages: tidyexposomics; limma; edgeR</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>Returned results/run_sensitivity_analysis__sensitivity_df.csv;results/run_sensitivity_analysis__feature_stability.csv</p>
+<p>Saved output: <a href="../../results/run3_complete/run_sensitivity_analysis__sensitivity_df.csv">run_sensitivity_analysis__sensitivity_df.csv</a>, <a href="../../results/run3_complete/run_sensitivity_analysis__feature_stability.csv">run_sensitivity_analysis__feature_stability.csv</a></p>
+<h3>Result table preview: run_sensitivity_analysis__sensitivity_df.csv</h3>
+<p>          feature       logFC  AveExpr          t     P.Value  adj.P.Val</p>
+<p> immune_tnf_alpha -0.03406042 4.870561 -0.1490340 0.881571379 0.88157138</p>
+<p>      immune_il1b  0.11535413 4.792575  0.5854817 0.558419730 0.83762959</p>
+<p>      immune_il10  0.23089332 4.798860  1.2089874 0.227091376 0.60202403</p>
+<p>      immune_ifng -0.06494900 4.798434 -0.3313524 0.740481293 0.88157138</p>
+<p>       immune_crp  0.20380354 4.789679  1.0350598 0.301012015 0.60202403</p>
+<p>       immune_il6  0.52331635 4.766070  2.9244411 0.003566551 0.02139931</p>
+<p>   metabolite_010  0.34657925 3.410008  1.7851458 0.074402704 0.44641622</p>
+<p>   metabolite_008 -0.06750680 3.348188 -0.3480401 0.727849950 0.96549478</p>
+<p>         B          contrast      method .abundant scaling        feature.x</p>
+<p> -6.009843 health_asthmaTRUE limma_trend      TRUE    none immune_tnf_alpha</p>
+<p> -5.858642 health_asthmaTRUE limma_trend      TRUE    none      immune_il1b</p>
+<p> -5.331522 health_asthmaTRUE limma_trend      TRUE    none      immune_il10</p>
+<p> -5.968527 health_asthmaTRUE limma_trend      TRUE    none      immune_ifng</p>
+<p> -5.515297 health_asthmaTRUE limma_trend      TRUE    none       immune_crp</p>
+<p> -2.012260 health_asthmaTRUE limma_trend      TRUE    none       immune_il6</p>
+<p> -4.320137 health_asthmaTRUE limma_trend      TRUE    none   metabolite_010</p>
+<p> -4.737589 health_asthmaTRUE limma_trend      TRUE    none   metabolite_008</p>
+<p>      model     exp_name bootstrap_id</p>
+<p> full model       immune            1</p>
+<p> full model       immune            1</p>
+<p> full model       immune            1</p>
+<p> full model       immune            1</p>
+<p> full model       immune            1</p>
+<p> full model       immune            1</p>
+<p> full model metabolomics            1</p>
+<p> full model metabolomics            1</p>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: MultiAssayExperiment created with tidyexposomics structure (exposures in colData; omics as experiments)</p>
+<p>Mutation/output behavior from installed help and code review: Action dependent: add stores results/metadata in returned MAE; get returns results</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>

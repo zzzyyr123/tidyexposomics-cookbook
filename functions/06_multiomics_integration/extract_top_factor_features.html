@@ -1,0 +1,44 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>extract_top_factor_features.md — tidyexposomics cookbook</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1600px;width:96%;margin:1.5rem auto;padding:0;color:#26343b;background:#f6f8f9}main{background:white;padding:clamp(1rem,3vw,3rem);border:1px solid #d9e0e4;border-radius:10px;overflow:visible}nav{padding:.6rem 0}nav a,a{color:#145775}code,pre{background:#edf2f4;border-radius:4px}pre{padding:1rem;overflow:auto;max-width:100%}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:1rem auto}figure{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}h1,h2{color:#16465e}</style></head><body><nav><a href='../../index.html'>Cookbook index</a></nav><main><h1><code>extract_top_factor_features</code></h1>
+<h2>Overview</h2>
+<p>Identifies the most influential features for specified factors using multiomics integration results. Features are selected based on either a percentile cutoff or an absolute loading threshold.</p>
+<p>Scientific question and workbench role: Multi-omics integration stage; see the installed function purpose and category workflow in the cookbook index.</p>
+<h2>Scientific question</h2>
+<p>What does Identifies the most influential features for specified factors using multiomics integration results. Features are selected based on either a percentile cutoff or an absolute loading threshold. show for the documented synthetic input?</p>
+<h2>Methodology</h2>
+<p>exposomicset: A ‘MultiAssayExperiment’ object containing integration results. factors: A character vector specifying the factors of interest. If ‘NULL’, factors are automatically selected from the association results using the ‘pval_col’ and ‘pval_thresh’ criteria. pval_col: A string specifying the column name of the p-value or adjusted p-value used for factor selection if ‘factors’ is ‘NULL’. Default is ‘&quot;p_adjust&quot;’. pval_thresh: A numeric value specifying the significance threshold for selecting factors from association results when ‘factors’ is ‘NULL’. Default is ‘0.05’. method: A character string specifying the feature selection method (‘&quot;percentile&quot;’ or ‘&quot;threshold&quot;’). Default is ‘&quot;percentile&quot;’. percentile: A numeric value between 0 and 1 indicating the percentile threshold for feature selection when ‘method = &quot;percentile&quot;’. Default is ‘0.9’. threshold: A numeric value specifying the absolute loading cutoff for feature selection when ‘method = &quot;threshold&quot;’. Default is ‘0.3’. action: A character string indicating whether to return results (‘&quot;get&quot;’) or add them to metadata (‘&quot;add&quot;’). Default is ‘&quot;add&quot;’.</p>
+<p>Installed signature: function (exposomicset, factors = NULL, pval_col = &quot;p_adjust&quot;,     pval_thresh = 0.05, method = &quot;percentile&quot;, percentile = 0.9,     threshold = 0.3, action = &quot;add&quot;) NULL</p>
+<p>Expected output: If ‘action = &quot;add&quot;’, returns the modified ‘exposomicset’ with selected features stored in metadata. If ‘action = &quot;get&quot;’, returns a data frame containing: feature: The selected feature contributing to the factor. factor: The factor to which the feature contributes. loading: The factor loading value of the feature. exp_name: The experiment from which the feature originated.</p>
+<p>Model estimates and plots depend on the function-specific assumptions, input scale, missingness, and sample selection. Statistical association does not establish causal direction.</p>
+<p>This is a simulated cohort. Associations are not causal evidence; no planted truth file was read to guide these analyses.</p>
+<h2>Actual execution</h2>
+<p>Status: Successfully demonstrated</p>
+<p>Input: RGCCA returned factor loadings across three views</p>
+<p>Parameters: factors from native stored integration; percentile=.9; action=&#39;get&#39;</p>
+<pre><code>
+tidyexposomics::extract_top_factor_features(integration_mae, factors=factor_names, method=&#39;percentile&#39;, percentile=.9, action=&#39;get&#39;)
+</code></pre>
+<p>Packages: tidyexposomics; RGCCA</p>
+<p>Warnings: None recorded.</p>
+<h2>Actual results</h2>
+<p>6 selected feature-factor rows</p>
+<p>Saved output: <a href="../../results/run3_complete/extract_top_factor_features.csv">extract_top_factor_features.csv</a></p>
+<h3>Result table preview: extract_top_factor_features.csv</h3>
+<p>        feature        exp_name component    loading             factor rank</p>
+<p>     immune_crp          immune        V1  0.5536605          immune V1    1</p>
+<p>     immune_il6          immune        V2 -0.7864672          immune V2    1</p>
+<p> metabolite_008    metabolomics        V2 -0.6854711    metabolomics V2    1</p>
+<p> metabolite_002    metabolomics        V1 -0.7231146    metabolomics V1    1</p>
+<p> transcript_001 transcriptomics        V2  0.7530932 transcriptomics V2    1</p>
+<p> transcript_003 transcriptomics        V1  0.6431331 transcriptomics V1    1</p>
+<h2>Scientific interpretation</h2>
+<p>The output confirms the installed implementation ran and returned the recorded structure on this synthetic input. Treat any estimated patterns as simulated-data demonstrations, not empirical or validated biological findings. Alternative explanations include the generator&#39;s dependence structure, confounding built into the cohort, missingness, and sampling variation.</p>
+<h2>Limitations</h2>
+<p>Input requirement: MultiAssayExperiment created with tidyexposomics structure (exposures in colData; omics as experiments)</p>
+<p>Mutation/output behavior from installed help and code review: Action dependent: add stores results/metadata in returned MAE; get returns results</p>
+<p>The cohort is synthetic, all assay values and feature labels are simulated, and results are not transferable to real studies. Model assumptions and study-specific design decisions still require review.</p>
+<p>For a real cohort, confirm participant/sample mapping, assay units and transformations, batch and study design, missing-data assumptions, covariate roles, and multiplicity control before interpreting results. Pre-specify the scientific contrast and validate any predictive model externally.</p>
+<h2>Reproducibility</h2>
+<p>Package version: 1.0.0 | R: 4.6.2 | Bioconductor: 3.23 | generated: 2026-11-26</p>
+<p>Runnable code and output file paths are recorded in: ../function_execution_status.csv</p>
+<p>The complete session is in <code>../sessionInfo.txt</code>; dependency versions are in <code>../installation/project_library_manifest.csv</code>.</p></main></body></html>
